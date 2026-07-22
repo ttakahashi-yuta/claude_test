@@ -186,12 +186,14 @@
       }
     }
 
-    isValid(piece, rotation, offsetX, offsetY) {
-      const cells = piece.cells(rotation).map(([x, y]) => [x + offsetX, y + offsetY]);
-      for (const [x, y] of cells) {
-        if (x < 0 || x >= COLS || y >= ROWS) return false;
-        if (y < 0) continue;
-        if (this.board[y][x]) return false;
+    isValid(piece, rotation, x, y) {
+      const shape = SHAPES[piece.type][rotation];
+      for (const [cx, cy] of shape) {
+        const bx = x + cx;
+        const by = y + cy;
+        if (bx < 0 || bx >= COLS || by >= ROWS) return false;
+        if (by < 0) continue;
+        if (this.board[by][bx]) return false;
       }
       return true;
     }
